@@ -1,32 +1,41 @@
+:root {
+  --primary-color: #36d1ff;
+  --secondary-color: #112a51;
+  --accent-color: #7c3aed;
+  --text-color: #ffffff;
+  --text-secondary: #a0aec0;
+  --card-bg: rgba(17, 42, 81, 0.4);
+  --border-color: rgba(54, 209, 255, 0.3);
+  --shadow: 0 10px 30px rgba(54, 209, 255, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Poppins", sans-serif;
   background: linear-gradient(180deg, #112a51 0%, #000000 51%, #112a51 100%);
-  color: white;
+  color: var(--text-color);
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
-}
-.robot-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+  line-height: 1.6;
 }
 
-.robot-text {
-  order: 1;
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.robot-img {
-  order: 2;
-}
-
-.robo-intro {
-  position: relative;
-  width: 25%;
-  align-self: flex-end;
-  z-index: 20;
-}
-
+/* Glow Spheres */
 .glow-sphere {
   position: absolute;
   border-radius: 50%;
@@ -42,6 +51,7 @@ body {
   animation: float 6s ease-in-out infinite;
   z-index: 1;
 }
+
 .glow-sphere.large {
   width: 450px;
   height: 450px;
@@ -86,6 +96,7 @@ body {
   }
 }
 
+/* Header */
 header {
   display: flex;
   justify-content: space-between;
@@ -93,6 +104,8 @@ header {
   padding: 20px 5%;
   position: relative;
   z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
 }
 
 .logo {
@@ -106,6 +119,56 @@ header {
   filter: drop-shadow(0 0 36px rgba(54, 209, 255, 0.5));
 }
 
+/* Navigation */
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s;
+  position: relative;
+  padding: 5px 0;
+}
+
+nav a:not(.btn-primary):after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+nav a:not(.btn-primary):hover:after,
+nav a:not(.btn-primary).active:after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: var(--primary-color);
+  text-shadow: 0 0 8px rgba(54, 209, 255, 0.6);
+}
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* Buttons */
 .btn-primary {
   background: linear-gradient(45deg, #0bbbef, #36d1ff);
   color: white;
@@ -120,6 +183,7 @@ header {
   box-shadow: 0 4px 45px rgba(11, 187, 239, 0.3);
   position: relative;
   z-index: 10;
+  cursor: pointer;
 }
 
 .btn-primary:hover {
@@ -127,27 +191,11 @@ header {
   box-shadow: 0 4px 65px rgba(11, 187, 239, 0.7);
 }
 
-nav {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 400;
-  transition: all 0.3s;
-  display: flex;
-}
-nav a.btn-primary:hover {
-  color: white;
-}
-
-nav a:hover {
-  color: #36d1ff;
-  text-shadow: 0 0 8px rgba(54, 209, 255, 0.6);
+/* Hero Section */
+.robot {
+  padding: 80px 5%;
+  position: relative;
+  z-index: 5;
 }
 
 .robot-content {
@@ -171,11 +219,16 @@ nav a:hover {
 
 .robot-text {
   flex: 1;
-  text-align: center;
+  text-align: left;
   font-family: "Jersey 25", cursive;
   text-shadow: 0 0 48px rgba(1, 196, 255, 0.3);
   line-height: 1.24;
   animation: glowPulse 1.1s infinite alternate ease-in-out;
+}
+
+.robot-text h1 {
+  font-size: 3.5rem;
+  margin-bottom: 30px;
 }
 
 .robot-img {
@@ -183,6 +236,7 @@ nav a:hover {
   width: 300px;
   height: 300px;
   perspective: 1000px;
+  flex-shrink: 0;
 }
 
 .robot-img img {
@@ -196,7 +250,6 @@ nav a:hover {
   transition: transform 0.6s ease-in-out;
 }
 
-/* feito com ia, nao sabo */
 .robot-img img.back {
   transform: rotateY(180deg);
   border-radius: 50%;
@@ -242,18 +295,7 @@ nav a:hover {
   }
 }
 
-.robot-pixel {
-  width: auto;
-  height: auto;
-  background: linear-gradient(135deg, #9f7aea, #667eea);
-  border: 3px solid #4c51bf;
-  border-radius: 15px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 60px;
-}
+/* Sobre Nós */
 .sobrenos {
   padding: 80px 5%;
   position: relative;
@@ -261,7 +303,6 @@ nav a:hover {
   color: #fff;
 }
 
-/* título */
 .sobrenos h2 {
   font-family: "Jersey 25", cursive;
   font-size: 40px;
@@ -270,50 +311,46 @@ nav a:hover {
   text-align: center;
 }
 
-/* === AQUI: nome igual ao do seu HTML === */
 .sobre-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 100px; /* espaço entre colunas e linhas */
-  max-width: 900px; /* limita o tamanho total */
-  margin: 0 auto; /* centraliza a grid na seção */
-  padding: 0 20px; /* dá respiro lateral */
+  gap: 100px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-/* cards */
 .sobre-card {
-  background: rgba(17, 42, 81, 0.4);
-  border: 2px solid rgba(54, 209, 255, 0.3);
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
   border-radius: 15px;
   padding: 30px;
   backdrop-filter: blur(10px);
   transition: all 0.3s;
-  width: 100%; /* ocupa toda a célula da grid */
+  width: 100%;
   height: auto;
 }
 
-/* hover */
 .sobre-card:hover {
   border-color: rgba(54, 209, 255, 0.7);
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(54, 209, 255, 0.2);
+  box-shadow: var(--shadow);
 }
+
 .sobre-card h3 {
   font-family: "Poppins", sans-serif;
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 20px;
   text-align: center;
-  color: #36d1ff;
+  color: var(--primary-color);
+  animation: glowPulse 1s infinite alternate;
 }
 
 .sobre-card ul {
   list-style: none;
   padding-left: 0;
   margin: 0;
-}
-.sobre-card h3 {
-  animation: glowPulse 1s infinite alternate;
 }
 
 .sobre-card li {
@@ -328,6 +365,7 @@ nav a:hover {
   border-bottom: none;
 }
 
+/* Robots Section */
 .robots {
   padding: 80px 5%;
   position: relative;
@@ -339,6 +377,7 @@ nav a:hover {
   font-size: 40px;
   margin-bottom: 50px;
   text-shadow: 0 5 15px rgba(54, 209, 255, 0.5);
+  text-align: center;
 }
 
 .robots-grid {
@@ -346,10 +385,11 @@ nav a:hover {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 30px;
   max-width: 1000px;
+  margin: 0 auto;
 }
 
 .robots-card {
-  background: rgba(17, 42, 81, 0.4);
+  background: var(--card-bg);
   border-radius: 15px;
   padding: 30px;
   text-align: center;
@@ -360,7 +400,7 @@ nav a:hover {
 
 .robots-card:hover {
   transform: translateY(-10px);
-  border-color: #7c3aed;
+  border-color: var(--accent-color);
   box-shadow: 0 15px 35px rgba(86, 59, 212, 0.3);
 }
 
@@ -375,7 +415,7 @@ nav a:hover {
   justify-content: center;
   font-size: 48px;
   overflow: hidden;
-  transition: transform 0.2s; /* adicionado */
+  transition: transform 0.2s;
 }
 
 .robots-card h3 {
@@ -383,14 +423,7 @@ nav a:hover {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 10px;
-  color: #36d1ff;
-}
-
-.robots-card p {
-  font-family: "Poppins", sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  color: #a0aec0;
+  color: var(--primary-color);
 }
 
 /* CTA Section */
@@ -401,9 +434,13 @@ nav a:hover {
 }
 
 .cta-content {
-  max-width: 600px;
+  max-width: 800px;
   margin: 0 auto;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
 }
 
 .cta-text {
@@ -415,7 +452,7 @@ nav a:hover {
 .cta h2 {
   font-family: "Jersey 25", cursive;
   font-size: 40px;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
   text-shadow: 0 0 35px rgba(54, 209, 255, 0.4);
 }
 
@@ -427,8 +464,22 @@ nav a:hover {
   font-family: "Poppins", sans-serif;
   font-size: 16px;
   font-weight: 400;
-  color: #a0aec0;
+  color: var(--text-secondary);
   margin-bottom: 30px;
+}
+
+.robot-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robo-fim img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Footer */
@@ -444,212 +495,177 @@ footer p {
   font-family: "Poppins", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  color: #a0aec0;
+  color: var(--text-secondary);
 }
 
-/* Deixar responsivo (feito por ia tmj) */
-@media (max-width: 800px) {
-  * {
-    box-sizing: border-box;
-  }
+/* Text Styles */
+.Unirobot {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
 
-  html,
-  body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-  }
+/* Scroll to top button */
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--primary-color);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+}
 
-  main {
-    display: flex;
+.scroll-to-top.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .robot-content {
     flex-direction: column;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 0 10px;
+    text-align: center;
+    gap: 50px;
   }
 
-  .robot,
-  .sobrenos,
-  .robots,
-  .cta {
-    width: 100%;
-    max-width: 800px;
-    margin: 20 auto;
-    padding: 60px 10px;
+  .robot-text {
+    text-align: center;
+  }
+
+  .robot-text h1 {
+    font-size: 3rem;
+  }
+
+  .sobre-grid {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
   }
 
   nav {
-    flex-direction: row;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
     justify-content: center;
-    gap: 35px;
+    align-items: center;
+    gap: 40px;
+    transition: right 0.3s ease;
+    z-index: 90;
+  }
+
+  nav.active {
+    right: 0;
+  }
+
+  .robot-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .robot-img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .sobre-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 10px;
+  }
+
+  .robots-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
   }
 
   .glow-sphere.large {
-    width: 450px;
-    height: 450px;
-    top: 50%; /* meio da tela/seção */
-    right: -150px; /* colada à direita */
-    transform: translateY(-50%); /* centraliza no eixo vertical */
-    animation-delay: 0s;
+    width: 300px;
+    height: 300px;
+    top: 15%;
+    right: -100px;
   }
 
   .glow-sphere.medium {
-    width: 300px;
-    height: 300px;
-    top: 120%; /* aparece logo após a primeira seção */
-    left: -100px;
-    animation-delay: -2s;
+    width: 200px;
+    height: 200px;
+    left: -80px;
+    bottom: 30%;
   }
 
-  .glow-sphere.small {
-    display: none;
-  }
-
+  .glow-sphere.small,
   .glow-sphere.extra {
     display: none;
   }
-  .sobre-grid {
-    grid-template-columns: 1fr;
-    padding: 0 10px;
-    gap: 30px;
-  }
-  header {
-    align-items: justify;
-    padding: 12px 4%;
-    gap: 25px;
-    position: absolute z-index 10;
-  }
+
   .robot-img:hover img.front {
     transform: scale(1.1);
     transition: transform 0.5s ease-in-out;
   }
+
   img.back {
     display: none;
   }
 }
 
-/* === RESPONSIVO SEM MUDAR O LAYOUT DESKTOP === */
-@media (max-width: 920px) {
-  /* evita scroll lateral e mantém tudo dentro da tela */
-  html,
-  body {
-    overflow-x: hidden;
-  }
-
-  /* header igual, só reduzindo espaçamentos */
-  header {
-    padding: 14px 4%;
-    gap: 16px;
-  }
-  nav {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  nav a {
-    font-size: 15px;
-  }
-
-  /* hero: empilha texto e imagem, mantendo estilos */
-  .robot-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 32px 16px;
-  }
-
-  .robot-text {
-    order: 1;
-    text-align: center;
-    max-width: 640px;
-    margin: 0 auto;
+@media (max-width: 480px) {
+  .robot-text h1 {
+    font-size: 2rem;
   }
 
   .robot-img {
-    order: 2;
-    width: min(320px, 90vw);
-    height: min(320px, 90vw);
+    width: 200px;
+    height: 200px;
   }
 
-  /* desativa o flip por hover no mobile para evitar “susto” ao tocar */
-  .robot-img:hover img.front {
-    transform: none;
-  }
-  .robot-img:hover img.back {
-    transform: rotateY(180deg);
-  }
-
-  /* sobre: vira 1 coluna */
-  .sobre-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px;
-    max-width: 720px;
-    padding: 0 8px;
-  }
-
-  /* cards e tipografia um pouco menores */
-  .sobre-card {
+  .sobre-card,
+  .robots-card {
     padding: 20px;
   }
+
   .sobrenos h2,
   .robots h2,
   .cta h2 {
     font-size: 32px;
   }
 
-  /* robôs: grid fluido */
-  .robots-grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-    max-width: 100%;
-  }
-  .robot-image {
-    aspect-ratio: 16 / 10;
-  }
-
-  /* CTA compacto */
-  .cta-content {
-    padding: 0 8px;
-  }
-  .cta p {
-    font-size: 15px;
-  }
-
-  /* glows reduzidos pra performance e leitura */
-  .glow-sphere.large {
-    width: 320px;
-    height: 320px;
-    top: 18%;
-    right: -120px;
-  }
-  .glow-sphere.medium {
-    width: 220px;
-    height: 220px;
-    left: -110px;
-    top: 70%;
-    bottom: auto;
-  }
-  .glow-sphere.small,
-  .glow-sphere.extra {
-    display: none;
-  }
-}
-
-/* telas bem pequenas */
-@media (max-width: 480px) {
-  nav {
-    gap: 14px;
-  }
   .btn-primary {
-    padding: 10px 16px;
+    padding: 10px 20px;
+    font-size: 14px;
   }
-  .robots-card {
-    padding: 18px;
+
+  nav a {
+    font-size: 18px;
   }
-  .sobre-card li {
-    font-size: 13.5px;
+
+  .scroll-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
   }
 }
