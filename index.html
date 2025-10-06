@@ -7,20 +7,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="shortcut icon" href="assets/bichin bobo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- glowzinho ai -->
+    <!-- Glow Spheres -->
     <div class="glow-sphere large"></div>
     <div class="glow-sphere medium"></div>
     <div class="glow-sphere small"></div>
     <div class="glow-sphere extra"></div>
+    
+    <!-- Header -->
     <header>
         <div class="logo">
             <img src="assets/unirobotlogo.png" alt="UniRobot Logo" class="logo-img">
         </div>
-        <nav>
+        
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav id="mainNav">
             <a href="#robots">Robôs</a>
             <a href="#parceiros">Parceiros</a>
             <a href="#sobre">Quem somos</a>
@@ -28,19 +37,21 @@
         </nav>
     </header>
 
+    <!-- Hero Section -->
     <section class="robot">
         <div class="robot-content">
             <div class="robot-text">
-                <h1>Apoie a UniRobot na construção do futuro!</h1>
-                <a href="https://script.google.com/macros/s/AKfycbw2Oiymqzg7y8IpfOP4eV0Ql-fpSFXinPGXsfZw3FPWyiUg9xXINdr3T6ZpHuEIxjTVtQ/exec" class="btn-primary" >Seja Parceiro</a>
+                <h1>Apoie a <span class="Unirobot">Unirobot</span> na construção do futuro!</h1>
+                <a href="https://script.google.com/macros/s/AKfycbw2Oiymqzg7y8IpfOP4eV0Ql-fpSFXinPGXsfZw3FPWyiUg9xXINdr3T6ZpHuEIxjTVtQ/exec" class="btn-primary">Seja Parceiro</a>
             </div>
             <div class="robot-img">
-                <img class="front" src="assets/bichin bobo.png" alt="" style="width: 100%; height: 100%; ">
-                <img class="back" src="assets/easteregg.JPG" alt="" style="width: 100%; height: 100%; ">
+                <img class="front" src="assets/bichin bobo.png" alt="Robô da UniRobot">
+                <img class="back" src="assets/easteregg.JPG" alt="Easter Egg da UniRobot">
             </div>
         </div>
     </section>
 
+    <!-- Sobre Nós -->
     <section class="sobrenos" id="sobre">
         <h2>Sobre Nós</h2>
         <div class="sobre-grid">
@@ -49,7 +60,7 @@
                 <ul>
                     <li>Uma equipe de robótica que visa a criação de robôs com a finalidade de competir.</li>
                     <li>Composta por mais de 10 alunos de diferentes cursos, separados em diferentes projetos</li>
-                    <li>A equipe é subdividida entre marketing, programação, engenharia e montagem.</li> 
+                    <li>A equipe é subdividida entre marketing, programação, engenharia e montagem.</li>
                 </ul>
             </div>
             <div class="sobre-card">
@@ -63,9 +74,9 @@
         </div>
     </section>
 
-    <!-- robos conhecidos nossos -->
+    <!-- Robots Section -->
     <section class="robots" id="robots">
-        <h2>Robôs :</h2>
+        <h2>Robôs</h2>    
         <div class="robots-grid">
             <div class="robots-card">
                 <div class="robot-image"><img src="assets/uninhosemfundo.png" alt="Foto do Uninho" style="transform: scale(0.5)"></div>
@@ -76,31 +87,41 @@
                 <h3>Sayori</h3>
             </div>
             <div class="robots-card">
-                <div class="robot-image"><img src="assets/maicosemfundo.png" alt="Foto do Maico Osasco" style="transform: scale(0.7);" alt=""></div>
+                <div class="robot-image"><img src="assets/maicosemfundo.png" alt="Foto do Maico Osasco" style="transform: scale(0.7);"></div>
                 <h3>Maico Osasco</h3>
+            </div>
+            <div class="robots-card">
+                <div class="robot-image"><img src="assets/smeryl.png" alt="Foto do Smeryl" style="transform: scale(0.7);"></div>
+                <h3>Smeryl</h3>
             </div>
         </div>
     </section>
 
+    <!-- CTA Section -->
     <section class="cta">
         <div class="cta-content">
             <div class="cta-text">
                 <h2>Quer ver o que estamos criando agora?</h2>
-                <p>Siga a gente e fique por dentro de tudo que a gente faz!</p>
+                <p>Nos siga e fique por dentro de tudo o que fazemos!</p>
             </div>
-                <div class="cta-robot">
-                    <div class="robot-container">
-                        <div class="robot-glow"></div>
-                        <div class="robo-fim"><img src="assets/seguir.png" alt="Unirobozinho implorando pra você seguir a gente!" ;></div>
-                    </div>
+            <div class="cta-robot">
+                <div class="robot-container">
+                    <div class="robot-glow"></div>
+                    <div class="robo-fim"><img src="assets/seguir.png" alt="Unirobozinho implorando pra você seguir a gente!"></div>
                 </div>
-                <a href="https://www.instagram.com/unirobot_/" target="_blank" class="btn-primary">Seguir</a>
             </div>
+            <a href="https://www.instagram.com/unirobot_/" target="_blank" class="btn-primary">Nos siga no Instagram</a>
         </div>
     </section>
+
+    <!-- Footer -->
     <footer>
         <p>© 2025 Desenvolvido pela Equipe Unirobot!</p>
     </footer>
-    <script src="sla.js"></script>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
 </body>
 </html>
